@@ -5996,6 +5996,7 @@ body.luxury-light-theme .va-companion-reason {
 
 .va-input-field {
     flex: 1;
+    min-width: 0;
     padding: 10px 14px;
     background: rgba(24, 40, 30, 0.8);
     border: 1px solid rgba(85, 135, 100, 0.3);
@@ -6469,4 +6470,193 @@ html, body {
         bottom: 14px;
         max-width: calc(100vw - 20px);
     }
+}
+
+/* ==============================================================================
+   UNIFIED LAYOUT CONSISTENCY (NO LAYOUT SHIFT BETWEEN DARK & LIGHT THEMES)
+   ============================================================================== */
+.nav-menu,
+body.luxury-light-theme .nav-menu {
+    gap: 28px;
+}
+
+.nav-actions,
+body.luxury-light-theme .nav-actions {
+    gap: 12px;
+}
+
+.nav-icon-btn,
+body.luxury-light-theme .nav-icon-btn {
+    width: 38px;
+    height: 38px;
+}
+
+.app-main-content,
+body.luxury-light-theme .app-main-content {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+}
+
+.product-grid,
+body.luxury-light-theme .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+@media (max-width: 1100px) {
+    .product-grid,
+    body.luxury-light-theme .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+}
+
+@media (max-width: 780px) {
+    .product-grid,
+    body.luxury-light-theme .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid,
+    body.luxury-light-theme .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
+/* Voice Assistant Header & Panel Responsiveness */
+.voice-assistant-panel {
+    width: min(410px, calc(100vw - 24px));
+    height: min(560px, calc(100vh - 104px));
+}
+
+.va-header {
+    padding: 12px 14px;
+    gap: 8px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.va-header-title-box {
+    gap: 9px;
+    flex: 1 1 150px;
+    min-width: 0;
+}
+
+.va-header-title-box > div {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.va-header-actions {
+    gap: 4px;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.va-icon-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+}
+
+.va-pill-btn {
+    padding: 4px 8px;
+    font-size: 10.5px;
+    white-space: nowrap;
+}
+
+.va-pill-btn span {
+    display: none;
+}
+
+.va-body {
+    flex: 1;
+    min-height: 0;
+}
+
+.va-footer {
+    flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+    .va-pill-btn span {
+        display: none;
+    }
+    .voice-assistant-panel {
+        left: 10px;
+        right: 10px;
+        bottom: 76px;
+        width: auto;
+        height: min(520px, calc(100vh - 94px));
+        border-radius: 18px;
+    }
+}
+
+/* Voice Assistant Product Comparison Card */
+.va-compare-card {
+    margin-top: 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(85, 135, 100, 0.35);
+    background: rgba(16, 28, 20, 0.85);
+    padding: 10px;
+    font-size: 11.5px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.va-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.va-compare-col {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    padding: 8px;
+    min-width: 0;
+}
+
+.va-compare-col h6 {
+    margin: 0 0 4px 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #e6f0e9;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.va-compare-col p {
+    margin: 2px 0;
+    color: #a2cfae;
+    font-size: 11px;
+}
+
+body.luxury-light-theme .va-compare-card {
+    background: #f8fafc;
+    border-color: rgba(85, 135, 100, 0.25);
+}
+
+body.luxury-light-theme .va-compare-col {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+}
+
+body.luxury-light-theme .va-compare-col h6 {
+    color: #0f172a;
+}
+
+body.luxury-light-theme .va-compare-col p {
+    color: #334155;
 }

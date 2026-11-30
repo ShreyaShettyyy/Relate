@@ -50,3 +50,12 @@ class Config:
     # Microservices
     NODE_EMAIL_SCRIPT = BASE_DIR / "email_service.js"
 
+    # Local AI Provider (Ollama)
+    AI_PROVIDER = os.getenv("AI_PROVIDER", "ollama").strip().lower()
+    OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+    OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b").strip()
+    OLLAMA_API_KEY = os.getenv("OLLAMA_API_KEY", "").strip()
+    AI_ENABLED = os.getenv("AI_ENABLED", "true").lower() in ("true", "1", "yes")
+    AI_FALLBACK_ENABLED = os.getenv("AI_FALLBACK_ENABLED", "true").lower() in ("true", "1", "yes")
+    AI_TIMEOUT_SECONDS = float(os.getenv("AI_TIMEOUT_SECONDS", "8"))
+

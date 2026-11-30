@@ -741,6 +741,10 @@ function initRelateApp() {
     // PRODUCT DETAIL VIEW & THE 4 RECOMMENDATION RAILS
     // -------------------------------------------------------------
     function showProductDetail(product) {
+        if (typeof product === 'number' || typeof product === 'string') {
+            const targetId = parseInt(product, 10);
+            product = allProducts.find(p => p.ID === targetId);
+        }
         if (!product) return;
         currentProductObj = product;
         try {
@@ -2726,11 +2730,26 @@ function initRelateApp() {
         });
     });
 
+    function removeFromCart(productId, silent = false) {
+        const idx = cart.indexOf(productId);
+        if (idx === -1) return false;
+        cart.splice(idx, 1);
+        updateBadgeCounters();
+        syncUserData();
+        if (!silent) {
+            const product = allProducts.find(p => p.ID === productId);
+            const name = product ? product.Name : "Product";
+            showToast(`Removed ${name} from your cart`, "info");
+        }
+        return true;
+    }
+
     // -------------------------------------------------------------
     // EXPOSE GLOBAL APP API FOR VOICE ASSISTANT
     // -------------------------------------------------------------
     window.RelateApp = {
         addToCart: addToCart,
+        removeFromCart: removeFromCart,
         getCart: () => cart,
         openCartDrawer: openCartDrawer,
         closeCartDrawer: closeCartDrawer,

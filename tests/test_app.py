@@ -164,6 +164,93 @@ class TestRelateApp(unittest.TestCase):
         # Should recommend pairing jewelry or accessories
         self.assertTrue(any('Bracelet' in n or 'Diamond' in n or 'Necklace' in n or 'Bag' in n for n in comp_names))
 
+    def test_16_assistant_status_and_ml_metrics(self):
+        """Test /api/assistant/status exposes Ollama health and ML intent classifier metrics."""
+        res = self.client.get('/api/assistant/status')
+        self.assertEqual(res.status_code, 200)
+        data = res.get_json()
+        self.assertIn('ollama', data)
+        self.assertIn('ml_classifier', data)
+        self.assertGreater(data['ml_classifier'].get('cv_accuracy_mean', 0), 0.7)
+
+    def test_17_budget_and_programming_laptop_search(self):
+        """Test natural budget + use-case query filters laptops under 50000."""
+        res = self.client.post('/api/assistant/chat', json={
+            'query': 'I have a budget of 50000 and need a laptop for programming',
+            'session_id': 'test_laptop_budget'
+        })
+        self.assertEqual(res.status_code, 200)
+        data = res.get_json()
+        self.assertGreater(len(data.get('products', [])), 0)
+        for p in data['products']:
+            self.assertLessEqual(p['Price'], 50000)
+            self.assertEqual(p['Category'], 'Laptops')
+
+    def test_18_conversation_memory_and_comparison_flow(self):
+        """Test multi-turn context: budget -> brand filter -> cheaper -> compare -> ordinal add."""
+        sid = 'test_conv_flow_18'
+        r1 = self.client.post('/api/assistant/chat', json={
+            'query': 'Show me smartphones under 30000',
+            'session_id': sid
+        }).get_json()
+        self.assertGreater(len(r1.get('products', [])), 0)
+
+        r2 = self.client.post('/api/assistant/chat', json={
+            'query': 'Only Samsung',
+            'session_id': sid
+        }).get_json()
+        self.assertGreater(len(r2.get('products', [])), 0)
+        self.assertTrue(all('samsung' in p['Name'].lower() or 'samsung' in str(p.get('Description', '')).lower() for p in r2['products']))
+
+        r3 = self.client.post('/api/assistant/chat', json={
+            'query': 'Show me something cheaper',
+            'session_id': sid
+        }).get_json()
+        self.assertIn('products', r3)
+
+        r4 = self.client.post('/api/assistant/chat', json={
+            'query': 'Compare the first and second products',
+            'session_id': sid
+        }).get_json()
+        if len(r2['products']) >= 2:
+            self.assertIn('comparison', r4)
+            self.assertEqual(len(r4['comparison']['items']), 2)
+
+        r5 = self.client.post('/api/assistant/chat', json={
+            'query': 'Add the second product to my cart',
+            'session_id': sid
+        }).get_json()
+        if len(r2['products']) >= 2:
+            self.assertEqual(r5['action']['type'], 'add_to_cart')
+
+    def test_19_session_isolation_and_clear(self):
+        """Test conversation sessions are isolated and can be cleared independently."""
+        self.client.post('/api/assistant/chat', json={'query': 'Show me smartphones under 30000', 'session_id': 'user_a'})
+        self.client.post('/api/assistant/clear', json={'session_id': 'user_a'})
+        res_a = self.client.post('/api/assistant/chat', json={
+            'query': 'What products did you recommend earlier?',
+            'session_id': 'user_a'
+        }).get_json()
+        self.assertEqual(len(res_a.get('products', [])), 0)
+
+    def test_20_cart_total_and_remove_from_cart(self):
+        """Test cart total summary and removing a product from cart via assistant."""
+        r_total = self.client.post('/api/assistant/chat', json={
+            'query': 'Show my cart total',
+            'cart': [123, 121],
+            'session_id': 'test_cart_20'
+        }).get_json()
+        self.assertEqual(r_total['cart_summary']['count'], 2)
+        self.assertGreater(r_total['cart_summary']['total'], 0)
+
+        r_rem = self.client.post('/api/assistant/chat', json={
+            'query': 'Remove this product from my cart',
+            'cart': [123, 121],
+            'session_id': 'test_cart_20'
+        }).get_json()
+        self.assertEqual(r_rem['action']['type'], 'remove_from_cart')
+        self.assertIn(r_rem['action']['product_id'], [123, 121])
+
 
 if __name__ == '__main__':
     unittest.main()

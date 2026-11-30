@@ -469,6 +469,20 @@ def verify_payment():
         return jsonify({"success": True, "verified": True, "note": str(e)})
 
 
+@app.route('/api/assistant/status', methods=['GET'])
+def assistant_status():
+    return jsonify(assistant_service.get_status())
+
+
+@app.route('/api/assistant/clear', methods=['POST'])
+def assistant_clear():
+    data = request.get_json(silent=True) or {}
+    customer_id = data.get('customer_id') or session.get('user_id')
+    session_id = data.get('session_id') or (f"cust_{customer_id}" if customer_id else "guest_default")
+    assistant_service.clear_session(session_id)
+    return jsonify({"success": True})
+
+
 @app.route('/api/assistant/chat', methods=['POST'])
 def assistant_chat():
     data = request.get_json(silent=True) or {}
@@ -477,13 +491,15 @@ def assistant_chat():
     current_cart_ids = data.get('cart', [])
     last_recommended_product = data.get('last_recommended_product')
     customer_id = data.get('customer_id') or session.get('user_id')
+    session_id = data.get('session_id')
     
     response = assistant_service.process_query(
         query_text=query,
         current_product=current_product,
         current_cart_ids=current_cart_ids,
         last_recommended_product=last_recommended_product,
-        customer_id=customer_id
+        customer_id=customer_id,
+        session_id=session_id
     )
     return jsonify(response)
 

@@ -139,7 +139,9 @@
         "name": "Shreyas",
         "password": "scrypt:32768:8:1$ABmzQx4aSVYQIQox$068cfe6dbb5c38f36c8276a91380042abdf773e6f16d836a6765985af0fbbe71f73aa470f9f57a7e4d78fd188d2002858cbab8c8a5b7edb23329fca118ff1b10",
         "customer_id": 1103,
-        "cart": [],
+        "cart": [
+            132
+        ],
         "wishlist": [],
         "orders": [
             {

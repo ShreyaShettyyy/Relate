@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Design System CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=31">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=35">
     <script>
         // Default to light theme when first opened
         (function() {
@@ -1173,13 +1173,25 @@
                 </div>
                 <div>
                     <h3 class="va-title">Relate AI</h3>
-                    <p class="va-status-text" id="va-status-text">Ready • Say "Hey Relate"</p>
+                    <p class="va-status-text" id="va-status-text">Ready to assist</p>
                 </div>
             </div>
             <div class="va-header-actions">
                 <!-- Wake word toggle -->
                 <button class="va-pill-btn active" id="va-wake-toggle-btn" title="Toggle 'Hey Relate' Wake Word Listening">
                     <i class="fa-solid fa-ear-listen"></i> <span>Wake Word ON</span>
+                </button>
+                <!-- Mute / Unmute Audio -->
+                <button class="va-icon-btn" id="va-mute-btn" title="Mute / Unmute Voice Output">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <!-- Replay Last Response -->
+                <button class="va-icon-btn" id="va-replay-btn" title="Replay Last Response">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+                <!-- Clear Chat -->
+                <button class="va-icon-btn" id="va-clear-btn" title="Clear Conversation">
+                    <i class="fa-solid fa-trash-can"></i>
                 </button>
                 <!-- Voice settings toggle -->
                 <button class="va-icon-btn" id="va-settings-btn" title="Voice & Speech Customization">
@@ -1242,12 +1254,12 @@
 
                 <!-- Quick Suggestion Chips -->
                 <div class="va-quick-chips" id="va-quick-chips">
+                    <button class="va-chip" data-query="Show me smartphones under 20000">📱 Phones under ₹20k</button>
+                    <button class="va-chip" data-query="I have a budget of 50000 and need a laptop for programming">💻 Coding laptops</button>
                     <button class="va-chip" data-query="Show me luxury evening dresses">👗 Luxury dresses</button>
-                    <button class="va-chip" data-query="Add Midnight Silk Evening Gown to cart">✨ Add Silk Gown</button>
-                    <button class="va-chip" data-query="Suggest a gift for a wedding">💍 Wedding gifts</button>
-                    <button class="va-chip" data-query="Add iPhone 13 Pro to cart">🛒 Add iPhone</button>
-                    <button class="va-chip" data-query="View cart and order the product">🛍️ View cart & order</button>
-                    <button class="va-chip" data-query="Recommend best laptops for work">💻 Work laptops</button>
+                    <button class="va-chip" data-query="Suggest wireless headphones">🎧 Headphones</button>
+                    <button class="va-chip" data-query="Compare the first and second products">⚖️ Compare top 2</button>
+                    <button class="va-chip" data-query="Show my cart total">🛍️ Cart total</button>
                 </div>
             </div>
 
@@ -1289,7 +1301,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <!-- Application Script -->
-    <script src="{{ url_for('static', filename='js/script.js') }}?v=34"></script>
-    <script src="{{ url_for('static', filename='js/voice_assistant.js') }}?v=6"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}?v=36"></script>
+    <script src="{{ url_for('static', filename='js/voice_assistant.js') }}?v=13"></script>
 </body>
 </html>
