@@ -1,8 +1,8 @@
 {
     "model_name": "Instacart Apriori Market Basket Analysis",
     "algorithm": "Apriori & Association Rule Mining (MLxtend)",
-    "training_timestamp": "2026-11-04 18:17:27",
-    "training_duration_seconds": 13.3,
+    "training_timestamp": "2026-11-30 20:30:53",
+    "training_duration_seconds": 37.02,
     "parameters": {
         "min_support": 0.008,
         "min_confidence": 0.1,
