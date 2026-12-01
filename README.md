@@ -448,6 +448,53 @@ python -m unittest discover tests
   - Body: `{ "email": "...", "cart": [...], "wishlist": [...], "new_order": { ... } }`
   - Appends new transactions to `data/application/transactions.csv` and dynamically retrains the model.
 
+### 8. AI Voice Shopping Assistant (Local Ollama + ML Fallback)
+- **`GET /api/assistant/status`**
+  - Checks whether local Ollama (`http://localhost:11434`) and `qwen2.5:3b` are running, and returns `MLIntentClassifier` cross-validation metrics.
+- **`POST /api/assistant/chat`**
+  - Body: `{ "query": "...", "session_id": "...", "customer_id": 1104, "cart": [...] }`
+  - Runs the 3-tier intent pipeline: **Ollama (`qwen2.5:3b`) JSON parser** -> **TF-IDF + LogisticRegression Intent Classifier** -> **Rule-Based & TF-IDF Cosine Similarity Search**, enriched with **Apriori** co-purchase suggestions and per-session conversation memory.
+- **`POST /api/assistant/clear`**
+  - Body: `{ "session_id": "..." }` — Clears conversation memory for the active session.
+
+---
+
+## Free Local AI Setup (Windows — Ollama + Qwen2.5 3B)
+
+The assistant operates **100% locally and free** with zero paid API keys. If Ollama is not running, the backend automatically falls back to the built-in **ML Intent Classifier** (`TF-IDF + LogisticRegression`) and **Apriori + TF-IDF Cosine Similarity** engine.
+
+### 1. Install Ollama on Windows
+```powershell
+winget install Ollama.Ollama
+```
+Or download the Windows installer from [https://ollama.com/download/windows](https://ollama.com/download/windows).
+
+### 2. Pull the Lightweight Qwen2.5 3B Model (Optimized for Intel i5 / 16 GB RAM)
+```powershell
+ollama pull qwen2.5:3b
+```
+
+### 3. Start Local Ollama Server (Keep Private on `localhost:11434`)
+```powershell
+ollama serve
+```
+
+### 4. Configure `.env`
+```env
+AI_PROVIDER=ollama
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=qwen2.5:3b
+AI_ENABLED=true
+AI_FALLBACK_ENABLED=true
+AI_TIMEOUT_SECONDS=8
+```
+
+### 5. Run the Backend & Frontend
+```powershell
+python app.py
+```
+Then open `http://127.0.0.1:5000` in Microsoft Edge or Google Chrome (recommended for Web Speech API `en-IN` voice recognition and synthesis).
+
 ---
 
 ## License
