@@ -172,8 +172,11 @@ function initRelateApp() {
     const themeIcon = document.getElementById('theme-icon');
 
     function applyTheme(theme) {
+        const root = document.documentElement;
         const body = document.body;
         if (theme === 'light') {
+            root.classList.remove('luxury-dark-theme');
+            root.classList.add('luxury-light-theme');
             body.classList.remove('luxury-dark-theme');
             body.classList.add('luxury-light-theme');
             if (themeIcon) {
@@ -183,6 +186,8 @@ function initRelateApp() {
                 themeToggleBtn.setAttribute('title', 'Switch to Dark Mode');
             }
         } else {
+            root.classList.remove('luxury-light-theme');
+            root.classList.add('luxury-dark-theme');
             body.classList.remove('luxury-light-theme');
             body.classList.add('luxury-dark-theme');
             if (themeIcon) {
